@@ -18,7 +18,9 @@ public class UserService {
 
 	public User saveUser(User user) {
 		user.setPassword(encoder.encode(user.getPassword()));
-		System.out.println(user.getPassword());
+		if (user.getRole() == null || user.getRole().isBlank()) {
+			user.setRole("ROLE_USER");
+		}
 		return repo.save(user);
 	}
 }
